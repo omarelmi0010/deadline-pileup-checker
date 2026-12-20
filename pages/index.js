@@ -1,4 +1,9 @@
-import TipBox from "../components/TipBox";
+import dynamic from "next/dynamic";
+
+// Lazy loading: TipBox is loaded later, not with the first page code
+const TipBox = dynamic(() => import("../components/TipBox"), {
+  loading: () => <p>Loading...</p>,
+});
 
 // Home page: a welcome message and a short summary
 export default function Home({ deadlines }) {
