@@ -1,40 +1,59 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Deadline Pile-Up Checker
 
-## Getting Started
+A small Next.js app. It helps a student see when many deadlines fall in the same week.
+The student adds deadlines with the hours of work needed. The app adds the hours for each week. If the work is more than the free hours, the week shows a red warning.
 
-First, run the development server:
+## How to run
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Run `npm install`
+2. Run `npm run dev`
+3. Open http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Routes
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+| Route | What it shows |
+| --- | --- |
+| `/` | Home page. Shows the number of deadlines, the total hours and a tip. |
+| `/deadlines` | Add a new deadline. See the list. Remove a deadline. |
+| `/weeks` | One card for each week. A red card means too much work. |
+| `/weeks/[week]` | Dynamic route. Shows the tasks of one week. |
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Components
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+| Component | What it does |
+| --- | --- |
+| `NavBar` | Links to each page. Highlights the active page. Has the light and dark button. |
+| `Footer` | Shows a short text at the bottom of every page. |
+| `Card` | A compound component. It has `Card.Header`, `Card.Body` and `Card.Footer`. The `variant` prop changes the color. |
+| `WeekCard` | Uses `Card` to show one week. It turns red when the work is more than the free hours. |
+| `DeadlineForm` | A form to add a deadline. It keeps the typed text in state. |
+| `DeadlineList` | Shows all deadlines. Each one has a Remove button. |
+| `TipBox` | A button that shows or hides a tip. |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## State management
 
-## Learn More
+- The main state is in `pages/_app.js`: `deadlines`, `freeHours` and `theme`.
+- `_app.js` sends the state to every page as props.
+- Pages send data down to components with props. Components call functions like `onAdd` and `onRemove` to change the state in the parent (lifting state up).
+- `useEffect` saves the data in `localStorage`. It loads the data again when the app starts. So the data stays after a refresh.
+- Small states stay inside the component that needs them. Examples: the form text in `DeadlineForm` and `showTip` in `TipBox`.
 
-To learn more about Next.js, take a look at the following resources:
+## Styling
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- CSS Modules are used for `NavBar`, `Footer`, `Card`, `DeadlineForm` and `DeadlineList`.
+- `styles/globals.css` has the base styles and the dark theme.
+- Conditional styling: the `Card` color depends on a prop, the active link has a yellow line, and the page changes with the theme state.
+- The layout works on desktop and mobile.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Folders
 
-## Deploy on Vercel
+- `components/` - the reusable parts
+- `pages/` - the routes
+- `helpers/` - helper functions (`weekHelpers.js`) and placeholder API functions (`api.js`)
+- `public/assets/` - assets
+- `styles/` - global CSS
+- `screenshots/` - screenshots for submission
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Placeholder API functions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+`helpers/api.js` has `fetchDeadlines`, `saveDeadline` and `deleteDeadline`. They are placeholders. Phase 3 can connect them to a real server.

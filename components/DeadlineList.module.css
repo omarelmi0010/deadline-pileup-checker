@@ -1,0 +1,39 @@
+/* The list box */
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+/* One row in the list */
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  color: #222222;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.removeButton {
+  background: #1f3a5f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.removeButton:hover {
+  background: #d93025;
+}
+
+/* On small screens, the row becomes a column */
+@media (max-width: 600px) {
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

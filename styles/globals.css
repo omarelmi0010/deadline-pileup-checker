@@ -72,3 +72,17 @@ li {
     gap: 8px;
   }
 }
+/* Dark theme. It works when the body has the class "dark" */
+body.dark {
+  background: #121821;
+  color: #eeeeee;
+}
+
+body.dark h1,
+body.dark h2 {
+  color: #ffffff;
+}
+
+body.dark li {
+  color: #222222;
+}

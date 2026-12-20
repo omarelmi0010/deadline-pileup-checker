@@ -1,3 +1,5 @@
+import styles from "./DeadlineList.module.css";
+
 // DeadlineList shows all deadlines. Each one has a Remove button.
 function DeadlineList({ deadlines, onRemove }) {
   // If the list is empty, show a message
@@ -6,13 +8,18 @@ function DeadlineList({ deadlines, onRemove }) {
   }
 
   return (
-    <ul>
+    <ul className={styles.list}>
       {deadlines.map((item) => (
-        <li key={item.id}>
+        <li className={styles.item} key={item.id}>
           <span>
             {item.title} - due {item.dueDate} - {item.hours} hours
           </span>
-          <button onClick={() => onRemove(item.id)}>Remove</button>
+          <button
+            className={styles.removeButton}
+            onClick={() => onRemove(item.id)}
+          >
+            Remove
+          </button>
         </li>
       ))}
     </ul>
