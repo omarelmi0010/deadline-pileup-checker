@@ -57,3 +57,8 @@ The student adds deadlines with the hours of work needed. The app adds the hours
 ## Placeholder API functions
 
 `helpers/api.js` has `fetchDeadlines`, `saveDeadline` and `deleteDeadline`. They are placeholders. Phase 3 can connect them to a real server.
+
+## Optimization
+
+- Code splitting: Next.js makes a small separate file for each page. The build shows this for `/`, `/deadlines`, `/weeks` and `/weeks/[week]`.
+- Lazy loading: the `TipBox` on the Home page is loaded with `next/dynamic`. It loads after the first page code. While it loads, the page shows "Loading...".
