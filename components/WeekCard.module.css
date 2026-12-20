@@ -1,0 +1,18 @@
+.ok,
+.overloaded {
+  padding: 12px 16px;
+  margin: 12px 0;
+  border-radius: 8px;
+  background-color: white;
+}
+
+/* Green bar when the week is fine */
+.ok {
+  border-left: 8px solid #2e9e5b;
+}
+
+/* Red bar and red background when there is too much work */
+.overloaded {
+  border-left: 8px solid #d93025;
+  background-color: #fdecea;
+}
